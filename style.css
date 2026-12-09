@@ -97,3 +97,7 @@ body {
 .card-adopted {
   opacity: 0.6;
 }
+
+.heden {
+  display: none;
+}
