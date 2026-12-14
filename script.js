@@ -1,7 +1,7 @@
 const cats = [
   {
     name: "Billy", age: 3, isAdopted: false,
-    picture: "https://placecats.com/300/300",indice: 1
+    picture: "https://placecats.com/300/300"
   },
   {
     name: "Lucky", age: 1, isAdopted: false,
@@ -28,12 +28,14 @@ const cats = [
 // Écris ton code sous cette ligne
 const adoptedCount = document.querySelector("#adopted-count");
 const catsCard = [];
+
 const cards = document.querySelector(".cards");
 let adoptedCats = cats.filter((cat) => cat.isAdopted);
+
 const buttonFilterKittens = document.querySelector("#filter-kittens");
-let kittens = cats.filter((cat) => cat.age <= 2);
-const buttonFilterAvailable =document.querySelector("#filter-available");
-let availableCats = cats.filter((cat) => !cat.isAdopted);
+// let kittens = cats.filter((cat) => cat.age <= 2);
+const buttonFilterAvailable = document.querySelector("#filter-available");
+// let availableCats = cats.filter((cat) => !cat.isAdopted);
 const buttonFilterAll = document.querySelector("#filter-all");
 
 function adopted() {
@@ -41,29 +43,37 @@ adoptedCats = cats.filter((cat) => cat.isAdopted);
 adoptedCount.textContent = `${adoptedCats.length} chat adopté`
 }
 
-function kittensFilter() {
-kittens = cats.filter((cat) => cat.age <= 2);
-for(let i=cats.length; i>0; i++) {
-cats.name === catsCard[i].card.figcaption.name.textContent ? catsCard[i].classList.add("heden"): console.log(nope) ;
-}
+// function kittensFilter() {
+// kittens = cats.filter((cat) => cat.age <= 2);
+// for(let i=cats.length; i>0; i++) {
+// cats.name === catsCard[i].card.figcaption.name.textContent ? catsCard[i].classList.add("heden"): console.log(nope) ;
+// }
+// buttonFilterKittens.classList.add("filter-button.active");
+// buttonFilterAvailable.classList.remove("filter-button.active");
+// buttonFilterAll.classList.remove("filter-button.active");
+// }
 
+// function availableFilter() {
+// availableCats = cats.filter((cat) => !cat.isAdopted);
+// buttonFilterKittens.classList.remove("filter-button.active");
+// buttonFilterAvailable.classList.add("filter-button.active");
+// buttonFilterAll.classList.remove("filter-button.active");
+// }
 
-buttonFilterKittens.classList.add("filter-button.active");
-buttonFilterAvailable.classList.remove("filter-button.active");
-buttonFilterAll.classList.remove("filter-button.active");
-}
+// function allFilter() {
+// buttonFilterKittens.classList.remove("filter-button.active");
+// buttonFilterAvailable.classList.remove("filter-button.active");
+// buttonFilterAll.classList.add("filter-button.active");
+// }
 
-function availableFilter() {
-availableCats = cats.filter((cat) => !cat.isAdopted);
-buttonFilterKittens.classList.remove("filter-button.active");
-buttonFilterAvailable.classList.add("filter-button.active");
-buttonFilterAll.classList.remove("filter-button.active");
-}
+function visible(indexT) {
+catsCard.forEach(cat => {
+  cat.classList.remove("heden");
+})
+indexT.forEach(index => {
+  catsCard[index].classList.add("heden");
+});
 
-function allFilter() {
-buttonFilterKittens.classList.remove("filter-button.active");
-buttonFilterAvailable.classList.remove("filter-button.active");
-buttonFilterAll.classList.add("filter-button.active");
 }
 
 
@@ -121,11 +131,32 @@ cats.forEach((cat) => {
   catsCard.push(card);
   cards.appendChild(card);
 })
-
+// catsCard[1].classList.add("heden");
 console.log(catsCard[1]);
-buttonFilterKittens.addEventListener("click", () => {
-kittensFilter();
 
+buttonFilterKittens.addEventListener("click", () => {
+  let indexT = [];
+for (let i= 0; i<=cats.length; i++) {
+  console.log(cats[i].age);
+  if (cats[i].age > 2) {
+    indexT.push(i);
+  }
+};
+ visible(indexT);
+buttonFilterKittens.classList.remove("filter-button active");
+buttonFilterKittens.classList.remove("filter-button");
+
+buttonFilterKittens.classList.add("filter-button active");
+
+buttonFilterAvailable.classList.remove("filter-button active");
+buttonFilterAvailable.classList.remove("filter-button");
+
+buttonFilterAvailable.classList.add("filter-button");
+
+buttonFilterAll.classList.remove("filter-button");
+buttonFilterAll.classList.remove("filter-button active");
+
+buttonFilterAll.classList.add("filter-button");
 } )
 
 
